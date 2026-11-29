@@ -312,9 +312,6 @@ proc create_root_design { parentCell } {
 
   # Create ports
   set axi_aclk [ create_bd_port -dir O -type clk axi_aclk ]
-  set_property -dict [ list \
-   CONFIG.ASSOCIATED_BUSIF {} \
- ] $axi_aclk
   set axi_aresetn [ create_bd_port -dir O -from 0 -to 0 -type rst axi_aresetn ]
   set resetn [ create_bd_port -dir I -type rst resetn ]
   set_property -dict [ list \
@@ -381,6 +378,9 @@ proc create_root_design { parentCell } {
   # Create instance: clk_wiz_0, and set properties
   set clk_wiz_0 [ create_bd_cell -type ip -vlnv xilinx.com:ip:clk_wiz:6.0 clk_wiz_0 ]
   set_property -dict [list \
+    CONFIG.CLKOUT1_JITTER {92.799} \
+    CONFIG.CLKOUT1_REQUESTED_OUT_FREQ {200.000} \
+    CONFIG.MMCM_CLKOUT0_DIVIDE_F {6.000} \
     CONFIG.PRIM_SOURCE {Differential_clock_capable_pin} \
     CONFIG.USE_RESET {false} \
   ] $clk_wiz_0

@@ -16,16 +16,16 @@ module top (
 //    BUFG BUFG_sysclk (.O(clk), .I(sysclk));
     
 
-    logic         axi_aclk;
-    logic         axi_aresetn;
+    logic           axi_aclk;
+    logic           axi_aresetn;
     
-    logic [15:0] regfile_addr;  
-    logic regfile_clk;           
-    logic [127:0] regfile_din;   
-    logic [127:0] regfile_dout;  
-    logic regfile_en;             
-    logic regfile_rst;           
-    logic [15:0] regfile_we;      
+    logic [15:0]    regfile_addr;  
+    logic           regfile_clk;           
+    logic [127:0]   regfile_din;   
+    logic [127:0]   regfile_dout;  
+    logic           regfile_en;             
+    logic           regfile_rst;           
+    logic [15:0]    regfile_we;      
     
 
     system system_i (
@@ -71,6 +71,7 @@ module top (
        .wr_data     (regfile_din),
        .rd_data     (regfile_dout),
        .en          (regfile_en),
+       .rst         (regfile_rst),
        .we          (regfile_we),
        //
        .reg_val     (reg_val),
